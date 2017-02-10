@@ -4,7 +4,7 @@ Here your find the most important code lines for your integration in your own `@
 
 ## Sitemap
 1. Introduction
-2. Module API
+2. [Module API](https://github.com/uniprank/ng2-file-uploader/wiki/Module-API)
 3. FAQ - (still waiting for questions)
 
 ## Important code lines which are often used
