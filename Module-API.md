@@ -1,1 +1,116 @@
-# TODO - create wiki
+# Uploader API
+The uploader is the important class. It managed the file `queue$` and also allow to add new hooks or filter. Also is it possible to overwrite some functions to use this instead of the hook functionality.
+
+## Uploader options
+```js
+interface TransferOptions {
+    // Path to server where the files be uploaded
+    url?: string;
+    // File alias default is `file`
+    alias?: string;
+    // An object with header informations
+    headers?: Object;
+    // A list of filters which are extend the default list
+    filters?: FileFilter[];
+    // A list of data to be sent along with the files
+    formData?: Object[];
+    // Automatically upload new files when they are adding to the queue
+    autoUpload?: boolean;
+    // Request methode (default POST) - HTML5 only
+    method?: string;
+    // Remove file from queue when upload was successfull
+    removeBySuccess?: boolean;
+    // Limitation of files at the queue (-1 is unlimited)
+    queueLimit?: number;
+    // Activate CORS - HTML5 only
+    enableCors?: boolean;
+    withCredentials?: boolean;
+    uniqueFiles?: boolean;
+}
+```
+### Default initialisation of uploader option
+```js
+TransferOptionsDefault: TransferOptions = {
+    url: '',
+    alias: 'file',
+    headers: {},
+    filters: [],
+    formData: [],
+    autoUpload: false,
+    method: 'POST',
+    removeBySuccess: false,
+    queueLimit: -1,
+    enableCors: false,
+    withCredentials: false,
+    uniqueFiles: false
+};
+```
+## File options
+With some hooks is it possible to overwrite some uploader options. If the file options are not overwritten the uploader used the normal uploader options to upload the file. Not all uploader options are used for the file options.
+```js
+interface FileManagerOptions {
+    // for all settings (default: use url from TransferOptions) if empty
+    // Path to server where the file be uploaded
+    url?: string;
+    // File alias default is `file`
+    alias?: string;
+    // An object with header informations
+    headers?: Object;
+    // A list of data to be sent along with the files
+    formData?: Object[];
+    // Request methode (default POST) - HTML5 only
+    method?: string;
+    // Remove file from queue when upload was successfull
+    removeBySuccess?: boolean;
+    // Activate CORS - HTML5 only
+    enableCors?: boolean;
+    // With credentials
+    withCredentials?: any;
+}
+```
+## Hook functionality
+The hooks can be used to manage some different interactions. Possible hooks are listed below. But not all are currently implemented.
+```js
+enum hookType {
+    beforeAddingFile,
+    afterAddingFile,
+    errorAddingFile,
+
+    // is called before a file is uploaded
+    prepareUploadFile,
+    // is called by upload progress
+    progressUploadFile,
+    // is called by success
+    successUploadFile,
+    // is called by success / error / abort
+    completeUploadFile,
+    // is called by error / abort
+    failedUploadFile,
+    cancelUploadFile,   // not implemented right now
+
+    prepareUploadAll,   // not implemented right now
+    progressUploadAll,  // not implemented right now
+    completeUploadAll
+}
+```
+## Overwrite functionality
+To overwrite the uploader function just use the following introductions.
+```js
+// list of possible overwrite functions
+onAddFileAll(_uploader: Transfer): void { return; }
+onAddFile(_file: FileManager): void { return; }
+onAddFileError(_file: FileManager): void { return; }
+onBeforeUploadAll(_uploader: Transfer): void { return; }
+onBeforeUpload(_file: FileManager): void { return; }
+onProgress(_uploader: Transfer, _progress: any): void { return; }
+onProgressFile(_file: FileManager, _progress: number): void { return; }
+onProgressFileSpeed(_uploader: FileManager, _progress: any): void { return; }
+onSuccess(_file: FileManager, _response: any, _status: number, _headers: any): void { return; }
+onError(_file: FileManager, _response: any, _status: number, _headers: any): void { return; }
+onComplete(_file: FileManager, _response: any, _status: number, _headers: any): void { return; }
+onCompleteAll(_uploader: Transfer): void { return; };
+
+this.uploader.onAddFile = (_file: FileManager): void => {
+    // internal code
+}
+```
