@@ -114,3 +114,11 @@ this.uploader.onAddFile = (_file: FileManager): void => {
     // internal code
 }
 ```
+
+## Directives
+* ng2File2Select
+```html
+<input type="file" ng2File2Select [uploader]="uploader" />
+<input type="file" ng2File2Select [uploader]="uploader" multiple />
+```
+The attribute **uploader** must be a instance of ng2File2Select.
