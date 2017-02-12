@@ -141,11 +141,11 @@ this.uploader.onAddFile = (_file: FileManager): void => {
         (fileRejected)="onFileRejected($event)" />
 ```
 The attribute **uploader** `<Transfer>` must be a instance of ng2File2Select.<br/>
-The attribute **fileOptions** `<FileManagerOptions>` must be a instance of ng2File2Select.<br/>
-The EventEmitter **fileHoverStart** `EventEmitter<any>` must be a instance of ng2File2Select.<br/>
-The EventEmitter **fileHoverEnd** `EventEmitter<any>` must be a instance of ng2File2Select.<br/>
-The EventEmitter **fileAccepted** `EventEmitter<FileManager[]>` must be a instance of ng2File2Select.<br/>
-The EventEmitter **fileRejected** `EventEmitter<Error>` must be a instance of ng2File2Select.
+The attribute **fileOptions** `<FileManagerOptions>` must be a instance of ng2File2Select.<br/><br/>
+The EventEmitter **fileHoverStart** `<any>` must be a instance of ng2File2Select.<br/>
+The EventEmitter **fileHoverEnd** `<any>` must be a instance of ng2File2Select.<br/>
+The EventEmitter **fileAccepted** `<FileManager[]>` must be a instance of ng2File2Select.<br/>
+The EventEmitter **fileRejected** `<Error>` must be a instance of ng2File2Select.
 * **ng2File2Drop**
 ```html
 <div ng2File2Drop
@@ -157,11 +157,11 @@ The EventEmitter **fileRejected** `EventEmitter<Error>` must be a instance of ng
     (fileRejected)="onFileRejected($event)"></div>
 ```
 The attribute **uploader** `<Transfer>` must be a instance of ng2File2Drop.<br/>
-The attribute **fileOptions** `<FileManagerOptions>` must be a instance of ng2File2Drop.<br/>
-The EventEmitter **fileHoverStart** `EventEmitter<any>` must be a instance of ng2File2Drop.<br/>
-The EventEmitter **fileHoverEnd** `EventEmitter<any>` must be a instance of ng2File2Drop.<br/>
-The EventEmitter **fileAccepted** `EventEmitter<FileManager[]>` must be a instance of ng2File2Drop.<br/>
-The EventEmitter **fileRejected** `EventEmitter<Error>` must be a instance of ng2File2Drop.
+The attribute **fileOptions** `<FileManagerOptions>` must be a instance of ng2File2Drop.<br/><br/>
+The EventEmitter **fileHoverStart** `<any>` must be a instance of ng2File2Drop.<br/>
+The EventEmitter **fileHoverEnd** `<any>` must be a instance of ng2File2Drop.<br/>
+The EventEmitter **fileAccepted** `<FileManager[]>` must be a instance of ng2File2Drop.<br/>
+The EventEmitter **fileRejected** `<Error>` must be a instance of ng2File2Drop.
 * **imgPreview**
 ```html
 <img src="" imgPreview [image]="file" />
