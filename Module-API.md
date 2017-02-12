@@ -1,6 +1,13 @@
 # Uploader API
 The uploader is the important class. It managed the file `queue$` and also allow to add new hooks or filter. Also is it possible to overwrite some functions to use this instead of the hook functionality.
 
+## Overview
+* [Uploader options](https://github.com/uniprank/ng2-file-uploader/wiki/Module-API#uploader-options)
+* [File options](https://github.com/uniprank/ng2-file-uploader/wiki/Module-API#file-options)
+* [Hook functionality](https://github.com/uniprank/ng2-file-uploader/wiki/Module-API#hook-functionality)
+* [Overwrite functionality](https://github.com/uniprank/ng2-file-uploader/wiki/Module-API#overwrite-functionality)
+* [Directives](https://github.com/uniprank/ng2-file-uploader/wiki/Module-API#directives)
+
 ## Uploader options
 ```js
 interface TransferOptions {
