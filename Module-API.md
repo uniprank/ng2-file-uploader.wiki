@@ -116,9 +116,24 @@ this.uploader.onAddFile = (_file: FileManager): void => {
 ```
 
 ## Directives
-* ng2File2Select
+* **ng2File2Select**
 ```html
 <input type="file" ng2File2Select [uploader]="uploader" />
 <input type="file" ng2File2Select [uploader]="uploader" multiple />
 ```
-The attribute **uploader** must be a instance of ng2File2Select.
+The attribute **uploader** `<Transfer>` must be a instance of ng2File2Select.
+* **ng2File2Drop**
+```html
+<div ng2File2Drop [uploader]="uploader" />
+```
+The attribute **uploader** `<Transfer>` must be a instance of ng2File2Drop.
+* **imgPreview**
+```html
+<img src="" imgPreview [image]="file" />
+```
+The attribute **image** `<FileManager>` must be a instance of imgPreview.
+* **progressBar**
+```html
+<progress progressBar [progress]="(file?.progress$ | async)" max="100"></progress>
+```
+The attribute **progress** `<{total, loaded, percent, speed, speedToText}>` must be a instance of progressBar.
