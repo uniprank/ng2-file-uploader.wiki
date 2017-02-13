@@ -3,9 +3,9 @@ The uploader is the important class. It managed the file `queue$` and also allow
 
 ## Overview
 * [Uploader options](https://github.com/uniprank/ng2-file-uploader/wiki/Module-API#uploader-options)
-* [File options](https://github.com/uniprank/ng2-file-uploader/wiki/Module-API#file-options)
 * [Hook functionality](https://github.com/uniprank/ng2-file-uploader/wiki/Module-API#hook-functionality)
 * [Overwrite functionality](https://github.com/uniprank/ng2-file-uploader/wiki/Module-API#overwrite-functionality)
+* [File options](https://github.com/uniprank/ng2-file-uploader/wiki/Module-API#file-options)
 * [Directives](https://github.com/uniprank/ng2-file-uploader/wiki/Module-API#directives)
 
 ## Uploader options
@@ -52,29 +52,6 @@ TransferOptionsDefault: TransferOptions = {
     uniqueFiles: false
 };
 ```
-## File options
-With some hooks is it possible to overwrite some uploader options. If the file options are not overwritten the uploader used the normal uploader options to upload the file. Not all uploader options are used for the file options.
-```js
-interface FileManagerOptions {
-    // for all settings (default: use url from TransferOptions) if empty
-    // Path to server where the file be uploaded
-    url?: string;
-    // File alias default is `file`
-    alias?: string;
-    // An object with header informations
-    headers?: Object;
-    // A list of data to be sent along with the files
-    formData?: Object[];
-    // Request methode (default POST) - HTML5 only
-    method?: string;
-    // Remove file from queue when upload was successfull
-    removeBySuccess?: boolean;
-    // Activate CORS - HTML5 only
-    enableCors?: boolean;
-    // With credentials
-    withCredentials?: any;
-}
-```
 ## Hook functionality
 The hooks can be used to manage some different interactions. Possible hooks are listed below. But not all are currently implemented.
 ```js
@@ -119,6 +96,33 @@ onCompleteAll(_uploader: Transfer): void { return; };
 
 this.uploader.onAddFile = (_file: FileManager): void => {
     // internal code
+}
+```
+# FileManager API
+
+For the FileManager you can also put your own options to the directive. It's used to overwrite the based upload options from the `uploader` class. For more information read text below.
+
+## File options
+With some hooks is it possible to overwrite some uploader options. If the file options are not overwritten the uploader used the normal uploader options to upload the file. Not all uploader options are used for the file options.
+```js
+interface FileManagerOptions {
+    // for all settings (default: use url from TransferOptions) if empty
+    // Path to server where the file be uploaded
+    url?: string;
+    // File alias default is `file`
+    alias?: string;
+    // An object with header informations
+    headers?: Object;
+    // A list of data to be sent along with the files
+    formData?: Object[];
+    // Request methode (default POST) - HTML5 only
+    method?: string;
+    // Remove file from queue when upload was successfull
+    removeBySuccess?: boolean;
+    // Activate CORS - HTML5 only
+    enableCors?: boolean;
+    // With credentials
+    withCredentials?: any;
 }
 ```
 
